@@ -1,0 +1,124 @@
+{
+  "name": "video-player",
+  "displayName": "Video Player (with sound)",
+  "description": "Play and inspect MP4/MOV in VS Code. Waveforms, spectrograms, channel metering, and audio fallback with your installed FFmpeg.",
+  "version": "0.4.5",
+  "publisher": "9ooDa",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/9ooDa/vscode-video-player.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "videoPlayer.player",
+        "displayName": "Video Player (with sound)",
+        "selector": [
+          {
+            "filenamePattern": "*.mp4"
+          },
+          {
+            "filenamePattern": "*.m4v"
+          },
+          {
+            "filenamePattern": "*.mov"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "videoPlayer.clearCache",
+        "title": "Video Player: Clear Converted Audio Cache"
+      }
+    ],
+    "configuration": {
+      "title": "Video Player",
+      "properties": {
+        "videoPlayer.ffmpegPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the ffmpeg executable. Leave empty to look it up on PATH."
+        },
+        "videoPlayer.ffprobePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the ffprobe executable. Leave empty to look next to ffmpeg, then on PATH."
+        },
+        "videoPlayer.transcode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "ask",
+            "off"
+          ],
+          "enumDescriptions": [
+            "Convert unsupported audio using the configured audio format and play it alongside the video.",
+            "Ask before converting.",
+            "Never convert."
+          ],
+          "default": "auto",
+          "description": "What to do when a video's audio codec cannot play in the VS Code webview (for example AAC)."
+        },
+        "videoPlayer.audioFormat": {
+          "type": "string",
+          "enum": [
+            "flac",
+            "mp3"
+          ],
+          "enumDescriptions": [
+            "Lossless 24-bit FLAC with every channel (up to 7.1). Stereo devices downmix it automatically. Larger cache.",
+            "Stereo MP3. Small cache, lossy, multichannel is downmixed."
+          ],
+          "default": "flac",
+          "description": "Format used when the video's audio has to be converted."
+        },
+        "videoPlayer.mp3Bitrate": {
+          "type": "string",
+          "default": "192k",
+          "description": "MP3 bitrate when \"videoPlayer.audioFormat\" is \"mp3\" (ffmpeg path)."
+        },
+        "videoPlayer.cacheSizeLimitMB": {
+          "type": "number",
+          "default": 4096,
+          "minimum": 0,
+          "description": "Maximum size of the converted audio cache in MB. Least recently used files are deleted first. 0 = no limit."
+        },
+        "videoPlayer.analysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use installed FFmpeg and ffprobe to analyse waveform, mel spectrogram and loudness (EBU R128). Results are cached."
+        },
+        "videoPlayer.serveVideo": {
+          "type": "boolean",
+          "default": true,
+          "description": "Remote (SSH, WSL, containers): stream the video through the extension's forwarded port instead of VS Code's webview resource loader, which is much slower for large files. Falls back automatically if the port cannot be reached."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  },
+  "author": "Dayeon Ku"
+}
