@@ -165,7 +165,7 @@ export class VideoEditorProvider implements vscode.CustomReadonlyEditorProvider 
           if (this.notifiedMissingAudio) { break; }
           this.notifiedMissingAudio = true;
           void vscode.window.showWarningMessage(
-            "Video Player: no audio was decoded. If this file has an unsupported audio track (such as AAC), install FFmpeg and ffprobe" +
+            "Frame & Signal: no audio was decoded. If this file has an unsupported audio track (such as AAC), install FFmpeg and ffprobe" +
             onHost() + ' or configure "videoPlayer.ffmpegPath", then reopen the video.',
             'Open Settings',
           ).then((choice) => {
@@ -230,7 +230,7 @@ export class VideoEditorProvider implements vscode.CustomReadonlyEditorProvider 
     const hasCache = fs.existsSync(cached);
     if (!hasCache && mode === 'ask') {
       const choice = await vscode.window.showInformationMessage(
-        `Video Player: the audio is ${codec}, which VS Code cannot play. Play it through ffmpeg?`, 'Play with sound');
+        `Frame & Signal: the audio is ${codec}, which VS Code cannot play. Play it through ffmpeg?`, 'Play with sound');
       if (choice !== 'Play with sound') { return; }
     }
     if (session.disposed) { return; }

@@ -19,7 +19,7 @@ export function activate(context: vscode.ExtensionContext): void {
       for (const dir of provider.allCacheDirs) {
         await fs.promises.rm(dir, { recursive: true, force: true });
       }
-      void vscode.window.showInformationMessage('Video Player: converted audio cache cleared.');
+      void vscode.window.showInformationMessage('Frame & Signal: converted audio cache cleared.');
     }),
   );
 }

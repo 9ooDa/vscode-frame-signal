@@ -1,10 +1,10 @@
-# Video Player (with sound)
+# Frame & Signal
 
 VS Code에서 MP4·M4V·MOV를 재생하면서 파형, 스펙트로그램, 라우드니스와 채널별 레벨을 확인하는 확장입니다.
 
 ## 설치
 
-1. VS Code Extensions (`Ctrl+Shift+X`)에서 **Video Player (with sound)**를 검색해 설치합니다. VSIX 파일이 있다면 **Install from VSIX...**로도 설치할 수 있습니다.
+1. VS Code Extensions (`Ctrl+Shift+X`)에서 **Frame & Signal**를 검색해 설치합니다. VSIX 파일이 있다면 **Install from VSIX...**로도 설치할 수 있습니다.
 2. AAC 등 VS Code가 지원하지 않는 오디오 재생, 파일 분석 및 구간 내보내기에는 **FFmpeg와 ffprobe**가 필요합니다. Windows에서는 `winget install Gyan.FFmpeg`로 설치할 수 있습니다. Remote SSH·WSL·Dev Container에서는 확장이 실행되는 호스트에 설치하세요.
 3. VS Code를 다시 열고 MP4·M4V·MOV 파일을 엽니다. FFmpeg를 찾지 못하면 `videoPlayer.ffmpegPath`와 `videoPlayer.ffprobePath`를 확인하세요.
 
@@ -101,7 +101,7 @@ ffmpeg도 **서버에** 있어야 합니다. 서버 파일을 서버의 ffmpeg�
 - **영상도 같은 포워딩 포트로** 받습니다(`/video`, Range 지원). VS Code의 webview 리소스 로더는 원격에서 요청마다
   확장 호스트 연결을 거쳐 큰 영상이 느리기 때문입니다. 포트에 닿지 못하면 자동으로 리소스 로더로 돌아갑니다.
   끄려면 `videoPlayer.serveVideo: false`.
-- **서버에 설치**: 서버에 연결된 창에서 확장 화면(Ctrl+Shift+X) → Video Player → **"Install in SSH: <host>"**.
+- **서버에 설치**: 서버에 연결된 창에서 확장 화면(Ctrl+Shift+X) → Frame & Signal → **"Install in SSH: <host>"**.
   서버마다 한 번이면 되고, 이후 버전을 올리면 같은 버튼(또는 서버 터미널에서 `code --install-extension <vsix>`)으로 갱신합니다.
   (`remote.SSH.defaultExtensions`는 마켓플레이스 확장만 자동 설치하므로 vsix로 만든 이 확장에는 안 됩니다.)
 - **FFmpeg와 ffprobe는 서버에 직접 설치**합니다. 예를 들어 Debian/Ubuntu에서는 `sudo apt install ffmpeg`, Conda 환경에서는 `conda install -c conda-forge ffmpeg`를 사용할 수 있습니다.
@@ -143,7 +143,7 @@ audio/video 상태와 현재 모드를 볼 수 있습니다.
 마지막으로 바꾼 값이 다음에 여는 파일에 적용되고, 테마와 팔레트는 이미 열린 다른 플레이어에도 바로 반영됩니다.
 확대 위치·볼륨·반복 같은 보기 상태는 파일마다 따로입니다.
 
-명령: **Video Player: Clear Converted Audio Cache**
+명령: **Frame & Signal: Clear Converted Audio Cache**
 
 ## 개발
 

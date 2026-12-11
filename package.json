@@ -1,13 +1,13 @@
 {
   "name": "video-player",
-  "displayName": "Video Player (with sound)",
+  "displayName": "Frame & Signal",
   "description": "Play and inspect MP4/MOV in VS Code. Waveforms, spectrograms, channel metering, and audio fallback with your installed FFmpeg.",
   "version": "0.4.5",
   "publisher": "9ooDa",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/9ooDa/vscode-video-player.git"
+    "url": "https://github.com/9ooDa/vscode-frame-signal.git"
   },
   "engines": {
     "vscode": "^1.90.0"
@@ -24,7 +24,7 @@
     "customEditors": [
       {
         "viewType": "videoPlayer.player",
-        "displayName": "Video Player (with sound)",
+        "displayName": "Frame & Signal",
         "selector": [
           {
             "filenamePattern": "*.mp4"
@@ -42,11 +42,11 @@
     "commands": [
       {
         "command": "videoPlayer.clearCache",
-        "title": "Video Player: Clear Converted Audio Cache"
+        "title": "Frame & Signal: Clear Converted Audio Cache"
       }
     ],
     "configuration": {
-      "title": "Video Player",
+      "title": "Frame & Signal",
       "properties": {
         "videoPlayer.ffmpegPath": {
           "type": "string",
