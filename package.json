@@ -1,7 +1,7 @@
 {
   "name": "video-player",
   "displayName": "Frame & Signal",
-  "description": "Play and inspect MP4/MOV in VS Code. Waveforms, spectrograms, channel metering, and audio fallback with your installed FFmpeg.",
+  "description": "A VS Code extension for video playback and audio inspection. View waveforms, spectrograms, loudness, and channel levels.",
   "version": "0.4.5",
   "publisher": "9ooDa",
   "license": "MIT",

@@ -2,13 +2,17 @@
 
 English · [한국어](README.ko.md)
 
-**Play a video and inspect its audio without leaving VS Code.** Open an MP4, M4V, or MOV file to see its waveform, spectrogram, loudness, and channel levels alongside the picture.
+**Frame & Signal is a VS Code extension for video playback and audio inspection.** Open an MP4, M4V, or MOV to see the picture, waveform, spectrogram, and channel levels in the same editor.
+
+![Frame & Signal showing the demo clip, a stereo waveform, a spectrogram, a loudness timeline, and the Levels panel](docs/images/player-overview.png)
+
+*Above the timeline, **Tools** opens analysis and zoom settings. On the right, **Levels** shows channel meters and file loudness.*
 
 ## Quick start
 
 1. **Install the extension.** In the VS Code Extensions view, search for **Frame & Signal** once it is listed in the Marketplace. If you already have the `frame-and-signal-0.4.5.vsix` file, open the Command Palette and run **Extensions: Install from VSIX...**, then select the file.
 2. **Install FFmpeg and ffprobe** for AAC sound, audio analysis, and export. Use the steps below if you don't have them yet.
-3. **Open a video** from the VS Code Explorer. If it opens in a different editor, right-click the file and choose **Open With... → Frame & Signal**. Look for the waveform below the video, or press `A` if the audio panel is hidden.
+3. **Open a video.** Open an MP4, M4V, or MOV from the Explorer, or [try the demo below](#try-the-demo). If it opens in a different editor, right-click the video tab and choose **Reopen Editor With… → Frame & Signal**. Press `A` if the audio panel is hidden.
 
 Without FFmpeg, you can still play video and audio formats that VS Code supports natively. A common H.264 + AAC MP4 can show the picture without sound. Frame & Signal does not bundle or download FFmpeg.
 
@@ -31,11 +35,17 @@ ffprobe -version
 
 Restart VS Code and reopen the video. For remote development, reconnect to the host. If the extension still can't find the tools, set their full executable paths in **Frame & Signal** settings. In a remote window, use the **Remote** settings tab.
 
-## Try it on a clip
+## Try the demo
 
-1. **Inspect the sound.** Toggle **Waveform**, **Spectrogram**, or **Loudness** above the timeline. Open **Tools** to change the spectrogram scale, enter a time range, or adjust zoom.
-2. **Review a section.** Drag across the waveform and choose **Play selection**, **Loop selection**, or **Zoom to selection**. The same menu lets you export the range as 24-bit WAV or FLAC when FFmpeg is available.
-3. **Check individual channels.** Use **Levels** for meters and file loudness, **Spectrum** for a live spectrum, **Info** for codec details, or **Mixer** to mute or solo a channel. If the right panel is folded, use the chevron on its edge to reopen it.
+[Download the 8-second demo MP4](https://raw.githubusercontent.com/9ooDa/vscode-frame-signal/main/docs/demo/frame-and-signal-demo.mp4). It uses generated stereo tones with AAC audio, so you can also check that FFmpeg audio is working.
+
+1. **Play the sample.** Open the downloaded file and press `Space`. With FFmpeg available, the top of the player shows **AAC** and an **ffmpeg** badge. Wait for the waveform and spectrogram to appear below the video.
+2. **Select a range.** Drag on the waveform from **00:02** to **00:04**. Release the mouse to open the selection menu. Choose **Loop selection** to hear the segment repeatedly, or **Export as WAV…** to save a 24-bit audio file.
+3. **Change the view.** Click **Tools** and switch **Mel** to **Linear** to compare frequency scales. Click **Levels** on the right to check loudness, or **Mixer** to mute or solo a channel. If the panel is folded, click the chevron to reopen it.
+
+![Timeline Tools open with a highlighted 2–4 second range and the menu for playback, looping, zoom, and audio export](docs/images/timeline-selection.png)
+
+*Drag on the waveform and release the mouse to open the selection menu.*
 
 | Shortcut | Action |
 | --- | --- |

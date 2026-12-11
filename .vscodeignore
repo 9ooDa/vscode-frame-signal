@@ -9,3 +9,4 @@ media/vendor/**
 **/*.wasm
 **/ffmpegDownload.js
 **/*.vsix
+docs/**
